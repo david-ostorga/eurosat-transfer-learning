@@ -1,0 +1,236 @@
+{
+ "schema_version": 1,
+ "phase": "calibration",
+ "device": "cuda",
+ "environment": {
+  "device": "cuda",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu_name": "NVIDIA GeForce RTX 5070",
+  "backend_flags": {
+   "cudnn_allow_tf32": true,
+   "cuda_matmul_allow_tf32": false,
+   "float32_matmul_precision": "highest",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "deterministic_algorithms": false,
+   "cuda_matmul_fp32_precision": "none",
+   "cudnn_conv_fp32_precision": "tf32"
+  },
+  "git_commit": "06e394baf776d5977b213f715fb1ca719e840104",
+  "git_dirty": false
+ },
+ "data": {
+  "root": "data/mnist",
+  "raw_sha256": {
+   "t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+   "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+   "t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+   "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6",
+   "train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+   "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+   "train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+   "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c"
+  },
+  "n_train_full": 60000,
+  "n_train_split": 54000,
+  "n_val": 6000,
+  "n_small": 2000,
+  "small_idx_sha256": "056b1a30e743ea6075121342a4f8d841fb3ba7b5314db2b867f7d937ab77d29c",
+  "val_idx_sha256": "b6f750e74fbd77bb93172d83ba7903bb72ae9614c38fd80644451774c22e4ab0",
+  "small_data_class_counts": [
+   205,
+   222,
+   214,
+   195,
+   201,
+   179,
+   206,
+   191,
+   187,
+   200
+  ]
+ },
+ "runs": [
+  "calib_mnist_p0.0_wd0_cuda",
+  "calib_mnist_p0.0_wd0.0001_cuda",
+  "calib_mnist_p0.0_wd0.001_cuda",
+  "calib_mnist_p0.2_wd0_cuda",
+  "calib_mnist_p0.2_wd0.0001_cuda",
+  "calib_mnist_p0.2_wd0.001_cuda",
+  "calib_mnist_p0.5_wd0_cuda",
+  "calib_mnist_p0.5_wd0.0001_cuda",
+  "calib_mnist_p0.5_wd0.001_cuda"
+ ],
+ "statuses": {
+  "calib_mnist_p0.0_wd0_cuda": "completed",
+  "calib_mnist_p0.0_wd0.0001_cuda": "completed",
+  "calib_mnist_p0.0_wd0.001_cuda": "completed",
+  "calib_mnist_p0.2_wd0_cuda": "completed",
+  "calib_mnist_p0.2_wd0.0001_cuda": "completed",
+  "calib_mnist_p0.2_wd0.001_cuda": "completed",
+  "calib_mnist_p0.5_wd0_cuda": "completed",
+  "calib_mnist_p0.5_wd0.0001_cuda": "completed",
+  "calib_mnist_p0.5_wd0.001_cuda": "completed"
+ },
+ "rows": [
+  {
+   "dropout_p": 0.0,
+   "weight_decay": 0.0,
+   "val_acc_final": 95.85000000000001,
+   "val_acc_ult5": 95.83999999999999,
+   "val_acc_max": 95.88333333333333,
+   "val_loss_final": 0.20044273873170218,
+   "val_loss_min": 0.15582775441805521,
+   "ep_val_loss_min": 13,
+   "train_acc_final": 100.0,
+   "gap_pp": 4.149999999999999
+  },
+  {
+   "dropout_p": 0.0,
+   "weight_decay": 0.0001,
+   "val_acc_final": 95.71666666666667,
+   "val_acc_ult5": 95.74333333333334,
+   "val_acc_max": 95.85000000000001,
+   "val_loss_final": 0.1979367305835088,
+   "val_loss_min": 0.1498439922730128,
+   "ep_val_loss_min": 13,
+   "train_acc_final": 100.0,
+   "gap_pp": 4.283333333333328
+  },
+  {
+   "dropout_p": 0.0,
+   "weight_decay": 0.001,
+   "val_acc_final": 95.7,
+   "val_acc_ult5": 95.77666666666667,
+   "val_acc_max": 95.88333333333333,
+   "val_loss_final": 0.17197126313050587,
+   "val_loss_min": 0.14998291941483816,
+   "ep_val_loss_min": 13,
+   "train_acc_final": 100.0,
+   "gap_pp": 4.300000000000004
+  },
+  {
+   "dropout_p": 0.2,
+   "weight_decay": 0.0,
+   "val_acc_final": 96.2,
+   "val_acc_ult5": 96.19666666666667,
+   "val_acc_max": 96.33333333333334,
+   "val_loss_final": 0.16843021297454833,
+   "val_loss_min": 0.14335565908749898,
+   "ep_val_loss_min": 11,
+   "train_acc_final": 100.0,
+   "gap_pp": 3.8000000000000034
+  },
+  {
+   "dropout_p": 0.2,
+   "weight_decay": 0.0001,
+   "val_acc_final": 96.3,
+   "val_acc_ult5": 96.27333333333333,
+   "val_acc_max": 96.41666666666666,
+   "val_loss_final": 0.15805390286445617,
+   "val_loss_min": 0.13944390141963958,
+   "ep_val_loss_min": 11,
+   "train_acc_final": 100.0,
+   "gap_pp": 3.7000000000000033
+  },
+  {
+   "dropout_p": 0.2,
+   "weight_decay": 0.001,
+   "val_acc_final": 96.45,
+   "val_acc_ult5": 96.29999999999998,
+   "val_acc_max": 96.45,
+   "val_loss_final": 0.14688804908593495,
+   "val_loss_min": 0.14055121199289958,
+   "ep_val_loss_min": 25,
+   "train_acc_final": 100.0,
+   "gap_pp": 3.5499999999999976
+  },
+  {
+   "dropout_p": 0.5,
+   "weight_decay": 0.0,
+   "val_acc_final": 96.31666666666666,
+   "val_acc_ult5": 96.46000000000001,
+   "val_acc_max": 96.68333333333334,
+   "val_loss_final": 0.15094071686267851,
+   "val_loss_min": 0.1238558082183202,
+   "ep_val_loss_min": 22,
+   "train_acc_final": 99.7,
+   "gap_pp": 3.383333333333338
+  },
+  {
+   "dropout_p": 0.5,
+   "weight_decay": 0.0001,
+   "val_acc_final": 96.66666666666667,
+   "val_acc_ult5": 96.52666666666667,
+   "val_acc_max": 96.71666666666667,
+   "val_loss_final": 0.14097144901752473,
+   "val_loss_min": 0.12427822721004486,
+   "ep_val_loss_min": 23,
+   "train_acc_final": 99.65,
+   "gap_pp": 2.983333333333338
+  },
+  {
+   "dropout_p": 0.5,
+   "weight_decay": 0.001,
+   "val_acc_final": 96.33333333333334,
+   "val_acc_ult5": 96.44999999999999,
+   "val_acc_max": 96.75,
+   "val_loss_final": 0.13739642536640168,
+   "val_loss_min": 0.12313980253537496,
+   "ep_val_loss_min": 17,
+   "train_acc_final": 99.6,
+   "gap_pp": 3.266666666666662
+  }
+ ],
+ "references": {
+  "mps": {
+   "source": "reference/Tarea6_Solucion.ipynb en el commit 48d8d78",
+   "device": "mps",
+   "torch": "2.14.0",
+   "val_acc_final": [
+    95.8,
+    95.717,
+    95.783,
+    96.45,
+    96.417,
+    96.4,
+    96.567,
+    96.5,
+    96.767
+   ]
+  },
+  "cuda": {
+   "source": "reference/Tarea6_Solucion.ipynb en el commit fff3206",
+   "device": "cuda",
+   "torch": "2.11.0+cu128",
+   "val_acc_final": [
+    95.85,
+    95.75,
+    95.75,
+    96.417,
+    96.35,
+    96.433,
+    96.683,
+    96.65,
+    96.617
+   ]
+  }
+ },
+ "check": {
+  "cell": {
+   "dropout_p": 0.5,
+   "weight_decay": 0.001
+  },
+  "val_acc_final": 96.33333333333334,
+  "expected": 96.77,
+  "diff_pp": -0.4366666666666532,
+  "tolerance_pp": 0.5,
+  "passed": true
+ },
+ "total_time_s": 265.7537968000688
+}
