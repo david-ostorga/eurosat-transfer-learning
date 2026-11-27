@@ -1,0 +1,44 @@
+# Calibración en MNIST (especificación, sección 4.a): receta y split de la Tarea 6, sin cambios.
+# Los valores de la receta viven en src/eurosat_tl/calibration.py (copia literal del notebook);
+# scripts/calibrate_mnist.py y tests/test_calibration.py verifican que este archivo coincida.
+
+recipe:
+  seed: 1234
+  optimizer: SGD_mom          # torch.optim.SGD con momentum
+  lr: 0.01
+  momentum: 0.9
+  batch_size: 64
+  epochs: 40
+  early_stopping: false
+  val_batch_size: 256
+  val_fraction: 0.1           # random_split 54,000 / 6,000 con torch.Generator().manual_seed(1234)
+  n_small: 2000               # primeros 2,000 índices del train ya barajado
+  normalize_mean: 0.1307
+  normalize_std: 0.3081
+  num_workers: 0
+  small_data_class_counts: [205, 222, 214, 195, 201, 179, 206, 191, 187, 200]
+  n_params: 421642
+
+grid:                          # orden de la celda [13]: dropout por fuera, weight decay por dentro
+  dropout_p: [0.0, 0.2, 0.5]
+  weight_decay: [0.0, 0.0001, 0.001]
+
+check:                         # criterio de la especificación (4.a y fase 2)
+  dropout_p: 0.5
+  weight_decay: 0.001
+  expected_val_acc: 96.77      # salida ejecutada del notebook (MPS)
+  tolerance_pp: 0.5
+
+# val_acc final (%) de las 9 celdas, tomado de la tabla grid_df de cada ejecución del notebook,
+# en el orden de la celda [13]. Validación de 6,000 imágenes: 1 imagen = 0.0167 puntos.
+references:
+  mps:
+    source: reference/Tarea6_Solucion.ipynb en el commit 48d8d78
+    device: mps
+    torch: "2.14.0"
+    val_acc_final: [95.800, 95.717, 95.783, 96.450, 96.417, 96.400, 96.567, 96.500, 96.767]
+  cuda:
+    source: reference/Tarea6_Solucion.ipynb en el commit fff3206
+    device: cuda
+    torch: "2.11.0+cu128"
+    val_acc_final: [95.850, 95.750, 95.750, 96.417, 96.350, 96.433, 96.683, 96.650, 96.617]
