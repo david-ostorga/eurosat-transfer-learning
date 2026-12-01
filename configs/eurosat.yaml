@@ -1,0 +1,67 @@
+# EuroSAT, incisos a) y b) (especificación 4.b, 4.c, 4.e, 4.g y 4.h).
+# Fuente de verdad: models.ARMS, las constantes de train.py y las de augment.py.
+# experiment.config_mismatches() verifica que este archivo coincida y los scripts no corren si no.
+# (Los números van con punto decimal: PyYAML lee "1e-4" como texto.)
+
+base:
+  optimizer: AdamW
+  weight_decay: 0.0001
+  loss: cross_entropy
+  batch_size: 64
+  drop_last: false            # último lote de 16 (2,000 = 31 x 64 + 16), como en la Tarea 6
+  lr_schedule: constant
+  max_epochs: 30
+  patience: 5                 # sobre val_loss, min_delta = 0, restaurando la mejor época
+  eval_batch_size: 256
+  image_size: 224
+  lr_search_seed: 0
+  seeds: [0, 1, 2]
+
+arms:
+  scratch:
+    model: simplecnn3
+    pretrained: false
+    norm: train_stats         # media y desviación de las 2,000 de train, a 224 y sin aumento
+    trainable: all
+    head_lr_mult: 1.0
+    head_init_from: null
+    lr_grid: [0.0003, 0.001, 0.003]
+  resnet_random:
+    model: resnet18
+    pretrained: false
+    norm: imagenet
+    trainable: all
+    head_lr_mult: 1.0
+    head_init_from: null
+    lr_grid: [0.0003, 0.001, 0.003]
+  frozen:
+    model: resnet18
+    pretrained: true
+    norm: imagenet
+    trainable: [fc]
+    head_lr_mult: 1.0
+    head_init_from: null
+    lr_grid: [0.001, 0.003, 0.01]
+  partial:
+    model: resnet18
+    pretrained: true
+    norm: imagenet
+    trainable: [layer4, fc]
+    head_lr_mult: 10.0
+    head_init_from: frozen
+    lr_grid: [0.00003, 0.0001, 0.0003]
+  full:
+    model: resnet18
+    pretrained: true
+    norm: imagenet
+    trainable: all
+    head_lr_mult: 10.0
+    head_init_from: frozen
+    lr_grid: [0.00003, 0.0001, 0.0003]
+
+augmentations:                # inciso b), por muestra, solo en train
+  flip_rot: {flip_p: 0.5}     # flip H (0.5), flip V (0.5) y rotación 0/90/180/270
+  channel_swap: {p: 0.5}
+  hue: {hue: 0.5}             # siempre aplicado
+  crop: {scale: [0.05, 0.15], ratio: [0.75, 1.3333333333333333]}
+  arms: [scratch, full]
