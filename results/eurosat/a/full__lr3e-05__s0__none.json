@@ -1,0 +1,409 @@
+{
+ "schema_version": 1,
+ "run_id": "full__lr3e-05__s0__none",
+ "phase": "a",
+ "smoke": false,
+ "status": "completed",
+ "started_at": "2026-12-01T04:25:39+00:00",
+ "argv": [
+  "scripts/lr_search.py",
+  "--arm",
+  "full",
+  "--device",
+  "cuda"
+ ],
+ "config": {
+  "arm": "full",
+  "arm_spec": {
+   "name": "full",
+   "model": "resnet18",
+   "pretrained": true,
+   "norm": "imagenet",
+   "trainable": null,
+   "head_lr_mult": 10.0,
+   "head_init_from": "frozen",
+   "lr_grid": [
+    3e-05,
+    0.0001,
+    0.0003
+   ]
+  },
+  "lr": 3e-05,
+  "seed": 0,
+  "aug": "none",
+  "aug_repr": null,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "batch_size": 64,
+  "drop_last": false,
+  "max_epochs": 30,
+  "patience": 5,
+  "image_size": 224,
+  "norm": "imagenet",
+  "norm_mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "norm_std": [
+   0.229,
+   0.224,
+   0.225
+  ],
+  "head_init": {
+   "run_id": "frozen__lr0.003__s0__none",
+   "lr": 0.003,
+   "checkpoint_sha256": "9570d34b46df612b3ffe2b1d55ddece7c4c3b1c51267de3a42e6ffe858574779"
+  },
+  "subset_per_class": null,
+  "config_file": "configs/eurosat.yaml",
+  "config_sha256": "3822797ab3dc355b6822ef91330ca189c62e3a9dc530b67a1ce7dcb89cb0c525",
+  "dtype": "float32",
+  "amp": false
+ },
+ "data": {
+  "splits_sha256": "1bb917782a8108f586c9f8e71bd636836f038eabcda8220c9143ce80eed594de",
+  "labels_sha256": "cc3cc058f3e4add1b75e352064247b051f1f98d0a54cb4eda40d3e261b65b4e7",
+  "dataset_size": 27000,
+  "n_train": 2000,
+  "n_val": 3000,
+  "n_test": 15000
+ },
+ "environment": {
+  "device": "cuda",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "gpu_name": "NVIDIA GeForce RTX 5070",
+  "backend_flags": {
+   "cudnn_allow_tf32": true,
+   "cuda_matmul_allow_tf32": false,
+   "float32_matmul_precision": "highest",
+   "cudnn_benchmark": false,
+   "cudnn_deterministic": false,
+   "deterministic_algorithms": false,
+   "cuda_matmul_fp32_precision": "none",
+   "cudnn_conv_fp32_precision": "tf32"
+  },
+  "git_commit": "ab7bfeff9bfa4c2c5de43c435865f95abf364824",
+  "git_dirty": true,
+  "git_code_dirty": false
+ },
+ "test": null,
+ "finished_at": "2026-12-01T04:26:12+00:00",
+ "history": {
+  "train_loss": [
+   0.9271784527301788,
+   0.12307695093750953,
+   0.058833204366266725,
+   0.02661317127943039,
+   0.016877792038023472,
+   0.008258757546544076,
+   0.010209592161700129,
+   0.010579943258315325,
+   0.013688663184642793,
+   0.007283925175666809
+  ],
+  "train_acc_running": [
+   0.8035,
+   0.9585,
+   0.9795,
+   0.992,
+   0.9965,
+   0.999,
+   0.999,
+   0.998,
+   0.9965,
+   0.9985
+  ],
+  "train_acc_eval": [
+   0.9615,
+   0.995,
+   0.9985,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "val_loss": [
+   0.4072329216003418,
+   0.33377519543965656,
+   0.33126332569122313,
+   0.30806882985432943,
+   0.2936364479064941,
+   0.29600269508361815,
+   0.29624905840555826,
+   0.3008440316518148,
+   0.3040901066462199,
+   0.3067533009847005
+  ],
+  "val_acc": [
+   0.9,
+   0.9143333333333333,
+   0.9176666666666666,
+   0.921,
+   0.924,
+   0.9256666666666666,
+   0.924,
+   0.9246666666666666,
+   0.922,
+   0.9226666666666666
+  ],
+  "val_correct": [
+   2700,
+   2743,
+   2753,
+   2763,
+   2772,
+   2777,
+   2772,
+   2774,
+   2766,
+   2768
+  ],
+  "grad_norm_mean": [
+   {
+    "backbone": 27.13383075594902,
+    "head": 2.6341649033129215
+   },
+   {
+    "backbone": 12.672388888895512,
+    "head": 0.902394958306104
+   },
+   {
+    "backbone": 7.571143876761198,
+    "head": 0.5901598245836794
+   },
+   {
+    "backbone": 4.914106004871428,
+    "head": 0.3523314537596889
+   },
+   {
+    "backbone": 3.357575224712491,
+    "head": 0.2083605999359861
+   },
+   {
+    "backbone": 2.2310886890627444,
+    "head": 0.14851997850928456
+   },
+   {
+    "backbone": 2.277644681977108,
+    "head": 0.15977983750053681
+   },
+   {
+    "backbone": 2.3373793906066567,
+    "head": 0.1631593085185159
+   },
+   {
+    "backbone": 3.8873186614364386,
+    "head": 0.25370799092343077
+   },
+   {
+    "backbone": 2.113872171845287,
+    "head": 0.1457802873919718
+   }
+  ],
+  "grad_norm_max": [
+   {
+    "backbone": 63.775535583496094,
+    "head": 7.821133613586426
+   },
+   {
+    "backbone": 44.722564697265625,
+    "head": 3.728541851043701
+   },
+   {
+    "backbone": 18.737646102905273,
+    "head": 1.5723150968551636
+   },
+   {
+    "backbone": 29.19606590270996,
+    "head": 2.3885772228240967
+   },
+   {
+    "backbone": 12.698017120361328,
+    "head": 0.7527123093605042
+   },
+   {
+    "backbone": 16.483619689941406,
+    "head": 0.9264149069786072
+   },
+   {
+    "backbone": 13.041133880615234,
+    "head": 1.0324852466583252
+   },
+   {
+    "backbone": 31.061519622802734,
+    "head": 2.004415512084961
+   },
+   {
+    "backbone": 38.34237289428711,
+    "head": 2.510345458984375
+   },
+   {
+    "backbone": 11.474833488464355,
+    "head": 0.8331897854804993
+   }
+  ],
+  "lr": [
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   },
+   {
+    "backbone": 3e-05,
+    "head": 0.00030000000000000003
+   }
+  ],
+  "epoch_time_s": [
+   3.942384700000048,
+   2.5935389000001123,
+   2.6206680000000233,
+   2.5856842999999117,
+   2.589917999999898,
+   2.593126100000063,
+   2.5893879999998717,
+   2.586954999999989,
+   2.587457200000017,
+   2.5869292000002133
+  ],
+  "train_eval_time_s": [
+   0.5487521000000015,
+   0.5488874000000123,
+   0.5492096000000402,
+   0.5476597999997921,
+   0.5476905999998962,
+   0.5479343000001791,
+   0.5496561999998448,
+   0.5499765000001844,
+   0.5485764999998537,
+   0.5509306999999808
+  ],
+  "data_time_s": [
+   0.11603179999997337,
+   0.025139000000535816,
+   0.02551010000001952,
+   0.024590800000623858,
+   0.024479800000335672,
+   0.02581390000045758,
+   0.02428579999923386,
+   0.02486099999941871,
+   0.025101099999346843,
+   0.02414360000011584
+  ],
+  "batchnorm": [
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   },
+   {
+    "n_batchnorm": 20,
+    "n_train_mode": 20
+   }
+  ]
+ },
+ "summary": {
+  "best_epoch": 5,
+  "epochs_run": 10,
+  "stopped_early": true,
+  "best_val_loss": 0.2936364479064941,
+  "best_val_acc": 0.924,
+  "best_val_correct": 2772,
+  "mean_epoch_time_s": 2.7276049400000146,
+  "total_time_s": 32.76532309999993,
+  "n_params_total": 11181642,
+  "n_params_trainable": 11181642,
+  "flags": [],
+  "median_epoch_time_s": 2.5896529999998847,
+  "median_train_eval_time_s": 0.5488197500000069
+ },
+ "stop_rule": {
+  "margin": 0.01,
+  "triggered": [],
+  "acknowledged": false
+ },
+ "lr_by_group": {
+  "backbone": 3e-05,
+  "head": 0.00030000000000000003
+ },
+ "checkpoint": {
+  "path": "checkpoints/a/full__lr3e-05__s0__none.pt",
+  "sha256": "bc07e6891cc9d7e5788e02f6400b0339ffb6e24354ba538f06cc84e5da40ea9a"
+ },
+ "pretrained_weights": {
+  "name": "ResNet18_Weights.IMAGENET1K_V1",
+  "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "file": "resnet18-f37072fd.pth",
+  "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "arm": "resnet_random",
+ "seed": 0,
+ "smoke": false,
+ "status": "final",
+ "chosen_lr": 0.0001,
+ "at_edge": true,
+ "edge": "low",
+ "original_grid": [
+  0.0003,
+  0.001,
+  0.003
+ ],
+ "grid": [
+  0.0001,
+  0.0003,
+  0.001,
+  0.003
+ ],
+ "extended": "low",
+ "limitation": "Tras extender la cuadrícula un paso (low), la LR elegida (0.0001) sigue en el extremo 'low'. Se reporta como limitación (decisión 6).",
+ "decided_at": "2026-12-01T04:19:53+00:00",
+ "rule": "mayor val_acc (aciertos) en la mejor época; empate: menor val_loss",
+ "table": {
+  "0.0001": {
+   "best_val_acc": 0.7953333333333333,
+   "best_val_correct": 2386,
+   "best_val_loss": 0.5805459187825521,
+   "best_epoch": 11
+  },
+  "0.0003": {
+   "best_val_acc": 0.743,
+   "best_val_correct": 2229,
+   "best_val_loss": 0.7232635409037272,
+   "best_epoch": 6
+  },
+  "0.001": {
+   "best_val_acc": 0.7113333333333334,
+   "best_val_correct": 2134,
+   "best_val_loss": 0.7953344294230144,
+   "best_epoch": 6
+  },
+  "0.003": {
+   "best_val_acc": 0.6506666666666666,
+   "best_val_correct": 1952,
+   "best_val_loss": 0.9399508972167969,
+   "best_epoch": 10
+  }
+ },
+ "runs": {
+  "0.0001": "resnet_random__lr0.0001__s0__none",
+  "0.0003": "resnet_random__lr0.0003__s0__none",
+  "0.001": "resnet_random__lr0.001__s0__none",
+  "0.003": "resnet_random__lr0.003__s0__none"
+ }
+}

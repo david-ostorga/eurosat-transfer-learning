@@ -1,0 +1,48 @@
+{
+ "arm": "frozen",
+ "seed": 0,
+ "smoke": false,
+ "status": "final",
+ "chosen_lr": 0.003,
+ "at_edge": false,
+ "edge": null,
+ "original_grid": [
+  0.001,
+  0.003,
+  0.01
+ ],
+ "grid": [
+  0.001,
+  0.003,
+  0.01
+ ],
+ "extended": null,
+ "limitation": null,
+ "decided_at": "2026-12-01T04:22:28+00:00",
+ "rule": "mayor val_acc (aciertos) en la mejor época; empate: menor val_loss",
+ "table": {
+  "0.001": {
+   "best_val_acc": 0.9193333333333333,
+   "best_val_correct": 2758,
+   "best_val_loss": 0.24417481867472332,
+   "best_epoch": 29
+  },
+  "0.003": {
+   "best_val_acc": 0.9223333333333333,
+   "best_val_correct": 2767,
+   "best_val_loss": 0.22743185615539552,
+   "best_epoch": 21
+  },
+  "0.01": {
+   "best_val_acc": 0.921,
+   "best_val_correct": 2763,
+   "best_val_loss": 0.24188374900817872,
+   "best_epoch": 4
+  }
+ },
+ "runs": {
+  "0.001": "frozen__lr0.001__s0__none",
+  "0.003": "frozen__lr0.003__s0__none",
+  "0.01": "frozen__lr0.01__s0__none"
+ }
+}
