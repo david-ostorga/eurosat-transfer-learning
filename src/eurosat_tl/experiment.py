@@ -118,19 +118,22 @@ def load_context(device: torch.device, subset_per_class: int | None = None) -> C
     if subset_per_class:
         tr, va, te = (_subset(i, labels, subset_per_class) for i in (tr, va, te))
     env = environment_info(device)  # el estado de git se captura una vez, al inicio del script
+    env["git_code_dirty"] = R.git_code_dirty()  # cambios fuera de results/ (lo que bloquea)
     return Context(device, images, labels, splits_sha, meta["labels_sha256"], tr, va, te,
                    T.to_device(images, labels, tr, device), T.to_device(images, labels, va, device),
                    env, sha256_file(CONFIG_PATH), subset_per_class)
 
 
 def preflight_final(ctx: Context, allow_dirty: bool = False) -> None:
-    """Corridas que se reportan: --device cuda y árbol de git limpio."""
+    """Corridas que se reportan: --device cuda y sin cambios de código sin commit.
+    Solo se ignora results/ (lo que escriben las corridas); cualquier otro cambio bloquea."""
     if ctx.device.type != "cuda":
         raise SystemExit("Los resultados finales salen solo de --device cuda (especificación 6.a).")
     if ctx.subset_per_class:
         raise SystemExit("--subset solo se permite con --smoke.")
-    if ctx.env["git_dirty"] and not allow_dirty:
-        raise SystemExit("El árbol de git tiene cambios sin commit; haz commit antes de las corridas finales.")
+    if ctx.env["git_code_dirty"] is not False and not allow_dirty:
+        raise SystemExit("Hay cambios sin commit fuera de results/ (o git no responde); "
+                         "haz commit antes de las corridas finales.")
 
 
 # ---------- pesos preentrenados y cabeza inicial ----------
@@ -335,7 +338,8 @@ def evaluate_test(ctx: Context, path: Path, log=print) -> dict:
                    "tercile_thresholds": {str(k): v for k, v in thresholds.items()},
                    "predictions_file": npz.relative_to(REPO_ROOT).as_posix(),
                    "predictions_sha256": sha256_file(npz),
-                   "git_at_test": {"git_commit": ctx.env["git_commit"], "git_dirty": ctx.env["git_dirty"]}}
+                   "git_at_test": {"git_commit": ctx.env["git_commit"], "git_dirty": ctx.env["git_dirty"],
+                                   "git_code_dirty": ctx.env["git_code_dirty"]}}
     R.write_json(path, run)
     log(f"[test] {run['run_id']}: acc={100 * metrics['acc']:.2f}%  F1 macro={metrics['macro_f1']:.4f}  "
         f"({test_time:.1f}s, n={metrics['n']})")
