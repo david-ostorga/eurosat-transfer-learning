@@ -134,7 +134,8 @@ def compare(a_mean, a_sd, b_mean, b_sd) -> dict:
 
 
 def verdict(c: dict) -> str:
-    return "sí" if c["interpretable"] else f"**no** (|Δ| < {c['threshold']:.2f})"
+    # Sin barras verticales: dentro de una celda de tabla Markdown romperían la tabla.
+    return "sí" if c["interpretable"] else f"**no** (umbral {c['threshold']:.2f})"
 
 
 # ---------- escritura ----------
@@ -354,7 +355,7 @@ def confusion(S: dict, keys: list, labels: list[str], class_names, name: str, nc
         ax.axis("off")
     fig.suptitle("Matrices de confusión de test: % por fila (clase real), suma de las 3 semillas; "
                  "se omiten celdas < 0.5%", fontsize=9, color=INK)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.tight_layout(rect=(0, 0.04, 1, 0.96))  # margen inferior para la etiqueta "predicha"
     _save(fig, name)
 
 
