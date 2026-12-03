@@ -200,7 +200,8 @@ def main() -> int:
                         color=TERC_COLOR[tname], mec="white", mew=0.8, label=tname if yi == ypos[0] else None)
     ax.set_yticks(ypos); ax.set_yticklabels([A.ARM_LABEL[a] for a in A.ARMS], fontsize=7.5)
     A._style(ax, "Inciso c): accuracy de test por tercil de brillo (media ± DE de 3 semillas)", "accuracy (%)")
-    ax.legend(title="tercil", fontsize=7, title_fontsize=7, frameon=False, loc="lower right")
+    ax.legend(title="tercil", fontsize=7, title_fontsize=7, frameon=False,
+              loc="upper left", bbox_to_anchor=(1.01, 1.0))  # fuera del área de la gráfica, a la derecha
     fig.tight_layout()
     A._save(fig, "c_terciles.png")
 

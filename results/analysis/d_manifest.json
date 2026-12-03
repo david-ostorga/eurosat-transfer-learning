@@ -1,0 +1,41 @@
+{
+ "created_at": "2026-12-03T00:32:20+00:00",
+ "git_commit": "921ffe8c697d8583c2bcf60ae68e41af1c8f87be",
+ "git_dirty": true,
+ "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+ "runs": {
+  "full__lr0.0003__s0__none": "260370d21d0341dd1491fe0356b4de43f958c2bc002b8a733c05605444bf846f",
+  "resnet_random__lr0.0001__s0__none": "50bdaaa3b864cddd7e3b81b3541101f4a6713640951fa3c8ad075fe152b6707d",
+  "scratch__lr0.001__s0__none": "5c014c8761ee2fa031f37cdb86c383aed82f951b1cac10ffbc7bb8ab989b120b"
+ },
+ "metrics_seed0": {
+  "rel_change": 0.01921127308916773,
+  "rel_norm_change": 0.0002640243624243558,
+  "per_filter_median": 0.013451621247571996,
+  "per_filter_max": 0.13030364207254877,
+  "norm_pre": 12.57939096071987,
+  "norm_ft": 12.58271222639796
+ },
+ "metrics_complementary": {
+  "1": {
+   "rel_change": 0.015327190739541885,
+   "rel_norm_change": 0.00019586972949275648,
+   "per_filter_median": 0.011230510584452603,
+   "per_filter_max": 0.08337496134138725,
+   "norm_pre": 12.57939096071987,
+   "norm_ft": 12.58185488262453
+  },
+  "2": {
+   "rel_change": 0.022164044175772602,
+   "rel_norm_change": 0.00026930329032421934,
+   "per_filter_median": 0.012849890716522063,
+   "per_filter_max": 0.3956397065825743,
+   "norm_pre": 12.57939096071987,
+   "norm_ft": 12.582778632095867
+  }
+ },
+ "checks_conv1_identical_to_pretrained": {
+  "frozen": true,
+  "partial": true
+ }
+}

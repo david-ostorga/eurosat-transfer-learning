@@ -1,0 +1,66 @@
+{
+ "created_at": "2026-12-03T00:39:01+00:00",
+ "git_commit": "921ffe8c697d8583c2bcf60ae68e41af1c8f87be",
+ "git_dirty": true,
+ "splits_sha256": "1bb917782a8108f586c9f8e71bd636836f038eabcda8220c9143ce80eed594de",
+ "luminance": "imagen original 64x64 del caché uint8, 0.299R + 0.587G + 0.114B, escala 0-255",
+ "thresholds": {
+  "AnnualCrop": [
+   109.74397469075521,
+   140.1311114095052
+  ],
+  "Forest": [
+   55.664287679036455,
+   59.70573567708333
+  ],
+  "HerbaceousVegetation": [
+   83.47169669596354,
+   100.15410758463541
+  ],
+  "Highway": [
+   81.40313981119792,
+   98.87114689127603
+  ],
+  "Industrial": [
+   115.34003588867186,
+   132.37221256510415
+  ],
+  "Pasture": [
+   75.34722688802083,
+   83.43845760091146
+  ],
+  "PermanentCrop": [
+   102.9314611002604,
+   120.66392203776041
+  ],
+  "Residential": [
+   89.0436708984375,
+   105.22447810872396
+  ],
+  "River": [
+   73.89740657552083,
+   87.63204337565104
+  ],
+  "SeaLake": [
+   49.80065690104167,
+   71.97276643880207
+  ]
+ },
+ "runs": {
+  "scratch__lr0.001__s0__none": "573db79589420c3f851a50fd52f77925cf93ad9656654068024208d91b8142b4",
+  "scratch__lr0.001__s1__none": "034f5d41b6482421a90330c96e3852b73b0b05a09db05fbd964e601145521249",
+  "scratch__lr0.001__s2__none": "71ab10c27b016718a80008e20fb4cdefc4597ba601c12d6dc8240b93a273e56d",
+  "resnet_random__lr0.0001__s0__none": "c1cea8287aff302296d188ce01e4baa1085156687655b30925293833fa48a014",
+  "resnet_random__lr0.0001__s1__none": "00d32cd6faed866db8b75ca909c10fdbff3413722c008e3af456ac349f208822",
+  "resnet_random__lr0.0001__s2__none": "297dd5fd565bee13c7dec0f6ebc3c7a2c7659b1ab97166b520ad869aeafe22b2",
+  "frozen__lr0.003__s0__none": "4e9bfeebd40ffb58846cc76834bb85ab1249b4c21417e238c4362da5c29d0722",
+  "frozen__lr0.003__s1__none": "766ac81c42a79153e7841ed36aa4af923a99cc8cb0c10d9a60f115c829e01bcc",
+  "frozen__lr0.003__s2__none": "5dba484f87cd0cedce3f433697c2c8c205ff97a0b53327336218264544ddfcd2",
+  "partial__lr0.0001__s0__none": "53f7ea71a3802161bed1d874d014da948b4d5e9722024b8547abfde6cf2f7773",
+  "partial__lr0.0001__s1__none": "8f28d7cac2a7c046ae392f5040a2805550b12719068225c466cb8c2956236b4d",
+  "partial__lr0.0001__s2__none": "16fe82723d932b305b7a7f60c05dd69f65bcf4f5189f61636ad7cab78c6ab8b5",
+  "full__lr0.0003__s0__none": "5a17c1fa806b956b3d71e64204226075d9e902acf874f7a63e63f592b7debca9",
+  "full__lr0.0003__s1__none": "2d276b8375bd2b0570a72045a20d6c3acd49f5872e0fa301520084e1ea359ee0",
+  "full__lr0.0003__s2__none": "a5d5144c56ae35824935d4b26b45eaa722559fe34b943ca7171bacc9fad686d5"
+ }
+}

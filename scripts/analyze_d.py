@@ -56,14 +56,14 @@ def first_layer(run: dict, key: str) -> torch.Tensor:
     path = REPO_ROOT / run["checkpoint"]["path"]
     if sha256_file(path) != run["checkpoint"]["sha256"]:
         raise SystemExit(f"El checkpoint de {run['run_id']} no coincide con su SHA-256.")
-    return torch.load(path, map_location="cpu", weights_only=True)[key].double()
+    return torch.load(path, map_location="cpu", weights_only=True)[key].detach().double()
 
 
 def pretrained_conv1(expected_sha: str) -> torch.Tensor:
     info = pretrained_info()
     if info["sha256"] != expected_sha or sha256_file(PRETRAINED_PATH) != expected_sha:
         raise SystemExit("Los pesos de ImageNet no coinciden con el SHA-256 registrado en las corridas.")
-    return torch.load(PRETRAINED_PATH, map_location="cpu", weights_only=True)["conv1.weight"].double()
+    return torch.load(PRETRAINED_PATH, map_location="cpu", weights_only=True)["conv1.weight"].detach().double()
 
 
 def change_metrics(w_ft: torch.Tensor, w_pre: torch.Tensor) -> dict:
