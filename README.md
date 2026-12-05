@@ -5,8 +5,9 @@ Proyecto de colaboración con IA (opción 2, base Tarea 6). Autor: Oscar David O
 ## Documentos
 - docs/Especificación final Oscar David Ostorga Flores.pdf: especificación con las correcciones C1 a C13 marcadas (la versión congelada original, sin correcciones, no está en este repositorio).
 - docs/registro_correcciones.md: correcciones C14 en adelante, hechas durante el trabajo con el agente.
-- transcripts/: conversaciones con el agente, sin editar.
-- verification/log.md: bitácora de verificación.
+- transcripts/: conversaciones con el agente, sin editar. A partir de la segunda, cada transcripción contiene la anterior (exportación acumulativa). 
+- verification/: anotación de la cuadrícula de aumentos y diagnóstico de determinismo de la calibración. 
+- Reporte de verificación, interpretación y reflexión: en el PDF entregado en la plataforma. 
 
 ## Requisitos
 - uv (https://docs.astral.sh/uv/)
@@ -45,7 +46,7 @@ commit fuera de results/.
     uv run python scripts/check_calibration_determinism.py --device cuda
 3. Smoke de cada brazo, 2 épocas, salida en runs/ (descarga los pesos de ImageNet la primera vez; el smoke no evalúa test):
     uv run python scripts/train_run.py --arm <brazo> --seed 0 --lr <lr> --device cuda --smoke --epochs 2
-   El smoke original se corrió con --test, antes de que el código lo prohibiera; es la desviación F de verification/log.md.
+   El smoke original se corrió con --test, antes de que el código lo prohibiera; es la desviación 3 del reporte de verificación (en el PDF entregado). 
 4. Inciso a), búsqueda de LR con la semilla 0, en este orden (cada búsqueda evalúa el test solo de la LR elegida):
     uv run python scripts/lr_search.py --arm scratch --device cuda
     uv run python scripts/lr_search.py --arm resnet_random --device cuda
